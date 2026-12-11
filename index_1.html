@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barsana Bites</title>
+<meta name="claude:search" content="A luxurious café website for Barsana Bites with a full-screen Radha-Krishna artwork as the landing hero, an elegant menu page and a contact footer. Visitors browse signature drinks, bites and desserts with prices, then find hours and how to reach the café. Cinematic gold-and-espresso hero, warm ivory menu, powder-blue contact band with serif editorial type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: dreamy, devotional, unhurried luxury — few hues, fine detail, lots of air
+   IDEA: a temple-garden café card — gilded edges, an evening glow at the door
+   PICTURE: the supplied Radha-Krishna artwork, full-bleed, framed by gold light
+   COLOUR and TYPE: espresso, antique gold, ivory, beige, powder blue, burgundy; Cormorant Garamond / Montserrat / Lato
+   LAYOUT: cinematic hero with name low-centre; ivory menu in two columns; half-height powder-blue contact + footer */
+:root{color-scheme:light dark;--esp:#29231F;--gold:#C49A62;--ivory:#F2E7D5;--beige:#D8C8AC;--blue:#C8D9E5;--burg:#865360;
+--bg:light-dark(#F7EFE2,#211C19);--ink:light-dark(#29231F,#F2E7D5);--soft:light-dark(#6B5D50,#CDBFA9);--line:light-dark(rgba(41,35,31,.16),rgba(242,231,213,.16));
+--card:light-dark(#FBF6EC,#2B2420);--blueb:light-dark(#C8D9E5,#1E2830);--beigeb:light-dark(#D8C8AC,#2E2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.65 Lato,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: HERO ============ -->
+<style>
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--ivory);background:#1a1512;isolation:isolate;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url("radha-krishna.jpg") center 38%/cover no-repeat;animation:drift 22s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(180deg,rgba(26,21,18,.72) 0%,rgba(26,21,18,.15) 22%,rgba(26,21,18,0) 45%,rgba(26,21,18,.55) 72%,rgba(26,21,18,.92) 100%),
+ radial-gradient(ellipse at 50% 40%,transparent 50%,rgba(26,21,18,.45) 100%)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px max(5vw,18px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.links{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:500 13px/1 Montserrat,sans-serif;text-decoration:none;color:rgba(242,231,213,.86);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.links a:hover{color:var(--gold);border-color:var(--gold)}
+.links .cta{border:1px solid rgba(196,154,98,.7);border-radius:999px;color:var(--ivory)}
+.links .cta:hover{background:var(--gold);color:var(--esp)}
+.hero-copy{margin-top:auto;text-align:center;padding:0 max(5vw,18px) clamp(48px,9vh,96px)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin-bottom:18px}
+.orn i{display:block;width:clamp(40px,8vw,90px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.hero h1{font-size:clamp(58px,11vw,150px);font-weight:400;letter-spacing:.01em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.tag{max-width:34em;margin:18px auto 0;font-size:clamp(16px,1.6vw,19px);font-weight:300;color:rgba(242,231,213,.9)}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;border-radius:999px;font:600 13px/1 Montserrat,sans-serif;letter-spacing:.04em;text-decoration:none;transition:background .3s,color .3s,transform .3s}
+.btn.gold{background:var(--gold);color:var(--esp)}.btn.gold:hover{background:var(--ivory);transform:translateY(-2px)}
+.btn.line{border:1px solid rgba(242,231,213,.6);color:var(--ivory)}.btn.line:hover{background:rgba(242,231,213,.12)}
+.meta{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin-top:40px;font:500 12px/1.4 Montserrat,sans-serif;color:rgba(242,231,213,.7)}
+.meta b{display:block;font:500 20px/1.2 "Cormorant Garamond",serif;color:var(--ivory)}
+@media(max-width:600px){.links a{padding:0 10px;font-size:12px}.brand span{font-size:20px}.hero-bg{background-position:42% 12%}.hero-copy{padding-bottom:36px}.tag{font-size:15px;margin-top:12px}.btns{margin-top:22px}.btn{padding:0 22px}.meta{gap:6px 18px;margin-top:26px;font-size:11px}.meta b{font-size:16px}.orn{margin-bottom:10px}}
+</style>
+<header class="hero" id="home">
+  <div class="hero-bg" role="img" aria-label="Radha playfully covering Krishna's eyes in golden evening light beneath a stone arch"></div>
+  <nav>
+    <a class="brand" href="#home" aria-label="Barsana Bites home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#C49A62"/><path d="M20 8c4 5 6 9 6 13a6 6 0 0 1-12 0c0-4 2-8 6-13Z" fill="none" stroke="#C49A62"/><circle cx="20" cy="21" r="2.2" fill="#C49A62"/><path d="M12 31h16" stroke="#C49A62"/></svg>
+      <span>Barsana Bites</span>
+    </a>
+    <ul class="links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact" class="cta">Visit us</a></li>
+    </ul>
+  </nav>
+  <div class="hero-copy">
+    <div class="orn" aria-hidden="true"><i></i><svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="currentColor"/></svg><i></i></div>
+    <h1>Barsana <em>Bites</em></h1>
+    <p class="tag">Where every bite feels like Barsana. Pure veg comfort food, chai and cold coffee in the heart of Bhankrota, Jaipur.</p>
+    <div class="btns">
+      <a class="btn gold" href="#menu">Explore the menu</a>
+      <a class="btn line" href="#contact">Find us</a>
+    </div>
+    <div class="meta"><span><b>Pure veg</b>Authentic taste</span><span><b>10 am – 10 pm</b>Open daily</span><span><b>Bhankrota</b>Jaipur, Rajasthan</span></div>
+  </div>
+</header>
+
+<!-- ============ PAGE 2: MENU ============ -->
+<style>
+.menu{background:var(--bg);padding:clamp(64px,9vw,120px) max(5vw,18px)}
+.mhead{text-align:center;max-width:640px;margin:0 auto clamp(40px,6vw,72px)}
+.kicker{font:500 13px/1 Montserrat,sans-serif;color:var(--burg);margin-bottom:14px}
+:root[data-theme=dark] .kicker{color:#C58C99}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:#C58C99}}
+.mhead h2{font-size:clamp(40px,5.5vw,64px)}
+.mhead p{color:var(--soft);margin:16px 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px);align-items:center;margin-bottom:clamp(48px,6vw,80px)}
+.combos h3{font-size:clamp(34px,4vw,46px);margin-bottom:10px}
+.combos .item{padding:16px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:clamp(32px,4vw,48px)}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px/1 Montserrat,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.chips button:hover{border-color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--esp);color:var(--ivory);border-color:var(--esp)}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:var(--esp)}
+.cols{columns:3 300px;column-gap:clamp(28px,4vw,56px)}
+.cols .cat{break-inside:avoid;margin:0 0 40px}
+.cat h3{font-size:30px;margin-top:0;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.cat h3::after{content:"";flex:1;height:1px;background:var(--gold);opacity:.55}
+.cat .sub{font:italic 400 17px/1.4 "Cormorant Garamond",serif;color:var(--soft);margin:0 0 18px}
+
+.item{padding:11px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:baseline;gap:10px}
+.row h4{margin:0;font:600 15.5px/1.35 Lato,sans-serif}
+.row .dots{flex:1;border-bottom:1px dotted var(--soft);opacity:.5;transform:translateY(-4px)}
+.row .price{font:600 18px/1 "Cormorant Garamond",serif;color:var(--gold);white-space:nowrap}
+.item p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.sig{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font:600 10.5px/1.5 Montserrat,sans-serif;background:var(--burg);color:var(--ivory);vertical-align:2px}
+.feature{position:relative;border-radius:240px 240px 6px 6px;overflow:hidden;min-height:600px;background:url("radha-krishna.jpg") 55% 18%/cover;box-shadow:0 30px 60px -30px rgba(41,35,31,.6);display:flex;align-items:flex-end;outline:1px solid rgba(196,154,98,.6);outline-offset:-12px}
+.feature::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(26,21,18,.9))}
+.fcopy{position:relative;padding:32px;color:var(--ivory);text-align:center;width:100%}
+.fcopy .kicker{color:var(--gold)!important}
+.fcopy h3{font-size:34px}
+.fcopy p{margin:10px auto 0;max-width:24em;font-size:15px;color:rgba(242,231,213,.85)}
+.fcopy .price{display:block;margin-top:14px;font:500 26px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.note{text-align:center;margin:clamp(40px,5vw,64px) 0 0;font-size:13px;color:var(--soft)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.feature{min-height:520px;max-width:460px;width:100%;margin:0 auto!important}}
+@media(max-width:640px){.feature{min-height:520px;background-position:50% 22%}.chips{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-18px;padding-inline:18px}.chips button{flex:none}}
+</style>
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="mhead">
+      <div class="kicker">The menu</div>
+      <h2>Snacks &amp; drinks, made with love</h2>
+      <p>Sandwiches, pizzas, momos, Maggi and masala chai — everyday favourites, all pure vegetarian.</p>
+    </div>
+    <div class="top">
+      <figure class="feature" style="margin:0">
+        <figcaption class="fcopy">
+          <div class="kicker">Since 2026</div>
+          <h3>Where every bite feels like Barsana</h3>
+          <p>Pure veg · Authentic taste</p>
+        </figcaption>
+      </figure>
+      <div class="combos">
+        <div class="kicker">Barsana special</div>
+        <h3>Combos</h3>
+        <div id="combos"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter menu"></div>
+    <div class="cols" id="cols"></div>
+    <p class="note">Water bottle and soft drinks at MRP. Prices in ₹, as on our current menu card.</p>
+  </div>
+</section>
+
+<!-- ============ HALF PAGE: CONTACT + FOOTER ============ -->
+<style>
+.contact{background:var(--blueb);padding:clamp(56px,7vw,96px) max(5vw,18px)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.contact h2{font-size:clamp(38px,4.6vw,56px)}
+.contact .lead{color:var(--soft);margin:16px 0 26px;max-width:28em}
+.cblock h3{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.06em;color:var(--burg);margin:0 0 14px}
+:root[data-theme=dark] .cblock h3{color:#C58C99}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cblock h3{color:#C58C99}}
+.cblock p{margin:0 0 10px}
+.cblock a{text-decoration:none;border-bottom:1px solid var(--gold)}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.open{display:inline-flex;align-items:center;gap:8px;font:600 13px/1 Montserrat,sans-serif}.open::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot,#4f8a5b)}.pv{margin-top:16px!important;font:italic 18px/1.3 "Cormorant Garamond",serif;color:var(--soft)}
+.social{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;font:500 12.5px/1 Montserrat,sans-serif;border-bottom:1px solid var(--line)}
+.social a:hover{background:var(--gold);color:var(--esp)}
+footer{background:var(--beigeb);padding:28px max(5vw,18px);font-size:13.5px}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.frow .fname{font:500 22px/1 "Cormorant Garamond",serif}
+.frow a{text-decoration:none;margin-left:18px}
+.frow .fsoc{display:flex;gap:10px;flex-wrap:wrap}
+.frow .fsoc a{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--esp);color:var(--ivory);font:500 12.5px/1 Montserrat,sans-serif;transition:background .25s,color .25s}
+.frow .fsoc a:hover{background:var(--gold);color:var(--esp)}
+.frow .fsoc svg{width:17px;height:17px;flex:none}
+:root[data-theme=dark] .frow .fsoc a{background:var(--gold);color:var(--esp)}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}.frow a{margin:0 18px 0 0}.frow .fsoc a{margin:0}}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <div class="kicker">Visit us</div>
+      <h2>Come, sit a while</h2>
+      <p class="lead">Drop in with friends for chai and momos, or call ahead for a big group order. We are open every day of the week.</p>
+      <a class="btn gold" href="tel:+919560055323">Call +91 95600 55323</a>
+    </div>
+    <div class="cblock">
+      <h3>Find us</h3>
+      <p>C Block, Narayan Vihar, Bhankrota<br>Jaipur, Rajasthan 302026</p>
+      <p>Phone: <a href="tel:+919560055323">+91 95600 55323</a></p>
+      <div class="social"><a href="https://www.google.com/maps/search/?api=1&amp;query=Barsana%20Bitess%20Narayan%20Vihar%20Bhankrota%20Jaipur">Get directions</a><a href="tel:+919560055323">Call us</a></div>
+    </div>
+    <div class="cblock">
+      <h3>Hours</h3>
+      <p class="open" id="open"></p>
+      <table class="hours"><tbody><tr><td>Monday – Sunday</td><td>10:00 am – 10:00 pm</td></tr></tbody></table>
+      <p class="pv">Pure veg · Authentic taste</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap frow">
+    <span class="fname">Barsana Bites</span>
+    <span class="fsoc">
+      <a href="https://wa.me/919560055323" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 19z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>WhatsApp</a>
+      <a href="https://www.instagram.com/" aria-label="Follow on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>Instagram</a>
+      <a href="https://www.zomato.com/jaipur/restaurants?q=Barsana%20Bitess" aria-label="Order on Zomato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8zM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Order on Zomato</a>
+    </span>
+    <span>© <span id="yr"></span> Barsana Bites · Radhe Radhe</span>
+    <span><a href="#home">Home</a><a href="#menu">Menu</a><a href="#contact">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const menu=[
+ ['Sandwich',[['Aloo Masala Sandwich',59],['Classic Veg Sandwich',69],['Veg Cheese Sandwich',89],['Triple Cheese Sandwich',99],['Paneer Tikka Sandwich',119]]],
+ ['Burger',[['Aloo Tikki Burger',59],['Classic Veg Burger',69],['Veg Cheese Burger',79],['Paneer Burger',99]]],
+ ['Pizza',[['Margherita Pizza',149],['Veggie Delight Pizza',169],['Paneer Tikka Pizza',199],['Cheese Burst Pizza',199]]],
+ ['Maggi',[['Classic Masala Maggi',49],['Veg Maggi',69],['Cheese Maggi',79],['Tadka Maggi',79],['Tandoori Cheese Maggi',89]]],
+ ['Pasta',[['Red Sauce Pasta',139],['Mix Sauce Pasta',149],['White Sauce Pasta',159],['Pink Sauce Pasta',159]]],
+ ['Noodles',[['Veg Hakka Noodles',89],['Schezwan Noodles',99],['Singapuri Noodles',99],['Veg Chowmein',99]]],
+ ['Fries',[['Classic Salted Fries',59],['Peri Peri Fries',79],['Masala Fries',79],['Cheese Fries',99]]],
+ ['Quick bites',[['Jaipuri Samosa (2 pcs)',59],['Vada Pav',59],['Veg Momos (6 pcs)',79],['Fried Momos (6 pcs)',89],['Cheese Balls (6 pcs)',89],['Chilli Potato',99],['Honey Chilli Potato',99],['Veg Spring Roll',99]]],
+ ['Rolls',[['Veg Roll',79],['Paneer Tikka Roll',99]]],
+ ['Hot drinks',[['Ginger Tea',29],['Masala Tea',35],['Elaichi Tea',35],['Hot Coffee',49]]],
+ ['Cold drinks',[['Cold Coffee',79],['Cold Coffee with Ice Cream',99],['Chocolate Shake',99],['Vanilla Shake',99],['Water Bottle','MRP'],['Cold Drink','MRP']]],
+ ['Desserts',[['Vanilla Ice Cream',49],['Chocolate Ice Cream',69]]]
+];
+const combos=[['Maggi Combo','Masala Maggi + Masala Tea',69],['Chai & Samosa Special','Ginger Tea + Samosa (2 pcs)',99],['Café Classic','Veg Sandwich + Fries + Cold Drink',129],['Burger Combo','Veg Burger + Peri Peri Fries + Cold Drink',149],['Pizza Love','Margherita Pizza + Garlic Bread + Cold Drink',199],['Quick Bite Combo','Momos (6 pcs) + Spring Roll (4 pcs) + 2 Cold Coffee',299]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pr=p=>typeof p==='number'?'₹'+p:esc(p);
+const row=(n,p,d)=>`<div class="item"><div class="row"><h4>${esc(n)}</h4><span class="dots"></span><span class="price">${pr(p)}</span></div>${d?`<p>${esc(d)}</p>`:''}</div>`;
+document.getElementById('combos').innerHTML=combos.map(([n,d,p])=>row(n,p,d)).join('');
+const colsEl=document.getElementById('cols'),chips=document.getElementById('chips');
+let cur='All';
+const render=()=>{colsEl.innerHTML=menu.filter(([c])=>cur==='All'||c===cur).map(([c,items])=>`<div class="cat"><h3>${esc(c)}</h3>${items.map(([n,p])=>row(n,p)).join('')}</div>`).join('');
+ chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur));};
+chips.innerHTML=['All',...menu.map(m=>m[0])].map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();});
+render();
+const ist=new Date(Date.now()+(330+new Date().getTimezoneOffset())*60000),h=ist.getHours()+ist.getMinutes()/60,isOpen=h>=10&&h<22;
+const op=document.getElementById('open');op.textContent=isOpen?'Open now · closes 10 pm':'Closed now · opens 10 am';if(!isOpen)op.style.setProperty('--dot','#b0605f');
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
